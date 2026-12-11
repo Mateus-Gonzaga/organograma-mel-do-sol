@@ -588,7 +588,8 @@ body.dark .fxh-svg-bullet-dot[data-tone="slate"]{ fill: #94a3b8 !important; }
 /* Barra de filtros: fica do tamanho da área visível (não do diagrama inteiro),
    presa à esquerda ao rolar, para os botões quebrarem linha e todos ficarem clicáveis. */
 .board{ container-type: inline-size; }
-.fxh-canvas-bar{
+.fxh-canvas-bar,
+.fxh-inspector{
   position: sticky;
   left: 0;
   z-index: 5;
@@ -597,5 +598,19 @@ body.dark .fxh-svg-bullet-dot[data-tone="slate"]{ fill: #94a3b8 !important; }
 }
 @media print{
   .board{ container-type: normal; }
-  .fxh-canvas-bar{ position: static; max-width: none; }
+  .fxh-canvas-bar, .fxh-inspector{ position: static; max-width: none; }
+}
+/* Celular: filtros numa linha só, rolando com o dedo */
+@media (max-width: 700px){
+  .fxh-canvas-bar{ padding: 8px; gap: 8px; }
+  .fxh-intel-filters{
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    padding-bottom: 4px;
+  }
+  .fxh-lane-pill{ flex-shrink: 0; }
+  .fxh-insp-head{ flex-wrap: wrap; }
+  .fxh-insp-actions{ flex-wrap: wrap; }
 }
