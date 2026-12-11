@@ -584,3 +584,18 @@ body.dark .fxh-svg-bullet-dot[data-tone="slate"]{ fill: #94a3b8 !important; }
   #raias .fxh-zoom-controls { display: none; }
   #raias .fxh-wrap { max-width: none; overflow: visible; }
 }
+
+/* Barra de filtros: fica do tamanho da área visível (não do diagrama inteiro),
+   presa à esquerda ao rolar, para os botões quebrarem linha e todos ficarem clicáveis. */
+.board{ container-type: inline-size; }
+.fxh-canvas-bar{
+  position: sticky;
+  left: 0;
+  z-index: 5;
+  box-sizing: border-box;
+  max-width: calc(100cqw - 2px);
+}
+@media print{
+  .board{ container-type: normal; }
+  .fxh-canvas-bar{ position: static; max-width: none; }
+}
