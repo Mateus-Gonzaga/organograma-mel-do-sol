@@ -1,0 +1,28 @@
+/* ===== EDITE AQUI: setores, responsáveis e etapas ===== */
+window.ORG = {
+  setor: "Gerência do Entreposto", icone: "👤", responsavel: "Gerente do Entreposto",
+  descricao: "Planeja e coordena as atividades, garante qualidade, normas e rastreabilidade.",
+  filhos: [
+    { setor: "Compras e Recebimento", icone: "🤝", responsavel: "Comprador / Recebedor",
+      descricao: "Aquisição e recebimento de mel e insumos.",
+      etapas: ["Planejar compras de mel e insumos", "Selecionar e avaliar fornecedores", "Receber o mel a granel", "Conferir notas e quantidades", "Registrar os lotes recebidos"] },
+    { setor: "Almoxarifado", icone: "📦", responsavel: "Almoxarife",
+      descricao: "Armazenamento e controle de insumos e produto acabado.",
+      etapas: ["Armazenar mel e insumos", "Controlar estoque e validade", "Manter organização e limpeza"] },
+    { setor: "Produção e Beneficiamento", icone: "⚙️", responsavel: "Operador de Produção",
+      descricao: "Processamento do mel, da preparação à filtração.",
+      etapas: ["Descristalização (se necessário)", "Homogeneização", "Filtração", "Decantação / retirada de impurezas", "Disponibilizar mel para análise e envase"] },
+    { setor: "Envase e Embalagem", icone: "🫙", responsavel: "Envasador",
+      descricao: "Envase, fechamento, rotulagem e embalagem.",
+      etapas: ["Preparar a linha de envase", "Envasar o mel", "Tampar e vedar", "Conferir peso e vedação", "Rotular e identificar o lote", "Acondicionar em caixas"] },
+    { setor: "Controle de Qualidade", icone: "🧪", responsavel: "Analista de Qualidade",
+      descricao: "Análises e inspeções em todas as etapas.",
+      etapas: ["Inspecionar matéria-prima", "Inspecionar insumos", "Analisar mel processado", "Verificar peso, vedação e rotulagem", "Liberar ou segregar o produto"] },
+    { setor: "Responsável Técnico (RT)", icone: "🏅", responsavel: "Profissional habilitado",
+      descricao: "Responde tecnicamente pelo entreposto.",
+      etapas: ["Definir e manter BPF e POPs", "Validar controles de qualidade", "Autorizar liberação do produto", "Assegurar conformidade legal"] },
+    { setor: "Expedição", icone: "🚚", responsavel: "Responsável pela Expedição",
+      descricao: "Separação, conferência e envio ao cliente.",
+      etapas: ["Conferir produto liberado", "Separar os pedidos", "Emitir nota fiscal / romaneio", "Transportar e entregar"] },
+  ],
+};

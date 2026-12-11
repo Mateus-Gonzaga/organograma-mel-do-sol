@@ -1,0 +1,580 @@
+/* Identidade Mel do Sol (inspirada no Instagram @meldosol):
+   preto, amarelo-mel, vermelho do hexágono do logo e dourado do selo.
+   Sobrescreve só as cores/fontes de tokens.css; a estrutura continua a do Quadro Vivo. */
+:root {
+  --mel-amarelo: #f6c315;
+  --mel-vermelho: #8a1f22;
+  --mel-dourado: #c8a45c;
+  --mel-preto: #111111;
+
+  --font-heading: "Poppins", system-ui, "Segoe UI", sans-serif;
+
+  --color-primary: var(--mel-preto);
+  --color-on-primary: var(--mel-amarelo);
+  --color-primary-container: var(--mel-preto);
+  --color-on-primary-container: #ffffff;
+  --color-secondary: var(--mel-vermelho);
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: var(--mel-amarelo);
+  --color-on-secondary-container: var(--mel-preto);
+
+  --color-surface: #ffffff;
+  --color-surface-canvas: #fdf8ea;
+  --color-surface-column: #fff3c4;
+  --color-surface-container: #fbeab0;
+  --color-on-surface: #1a1408;
+  --color-muted: #5a4f3a;
+  --color-border: #2b2b2b;
+  --color-inverse-surface: var(--mel-vermelho);
+  --color-inverse-on-surface: #ffffff;
+
+  --color-warning-soft: #111111;
+  --color-on-warning-soft: var(--mel-amarelo);
+  --color-success-soft: var(--mel-amarelo);
+  --color-on-success-soft: var(--mel-preto);
+  --tag-dot-amber: var(--mel-dourado);
+
+  /* favo de mel discreto no fundo */
+  --favo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 56 16v32L28 64 0 48V16zM28 64v33' fill='none' stroke='%23f6c315' stroke-opacity='.28' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+
+body.app-canvas {
+  background-color: var(--color-surface-canvas);
+  background-image: var(--favo);
+}
+.app-header {
+  background: var(--mel-preto);
+  color: #fff;
+  border-bottom: 4px solid var(--mel-amarelo);
+}
+.app-header .app-subtitle {
+  color: var(--mel-dourado);
+}
+.app-header .button-ghost {
+  color: #fff;
+}
+.app-header .button-ghost:hover {
+  background: #2a2a2a;
+}
+.app-header .button-primary {
+  background: var(--mel-amarelo);
+  color: var(--mel-preto);
+}
+.app-header .button-primary:hover {
+  background: var(--mel-vermelho);
+  color: #fff;
+}
+.app-logo-img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid var(--mel-amarelo);
+}
+.app-title,
+.print-title h2 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.app-title span,
+.print-title h2 span {
+  color: var(--mel-amarelo);
+}
+
+.node-head {
+  border-left: 4px solid var(--mel-amarelo);
+}
+.node-title {
+  color: var(--mel-amarelo);
+}
+.node--root {
+  border: 2px solid var(--mel-amarelo);
+}
+.node--root .node-head {
+  background: var(--mel-vermelho);
+  border-left-color: var(--mel-dourado);
+}
+.node--root .node-title {
+  color: #fff;
+}
+.node--etapa {
+  border-color: #e9d27a;
+}
+.legend strong {
+  color: var(--mel-amarelo);
+}
+
+.print-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.print-brand img {
+  width: 56px;
+  height: 56px;
+}
+@media print {
+  body.app-canvas {
+    background-image: none;
+  }
+  .print-title {
+    border-bottom-color: var(--mel-amarelo);
+  }
+  .print-title h2 span {
+    color: var(--mel-vermelho);
+  }
+}
+
+/* ===== Cards em tons calmos (claro: creme; escuro: grafite) ===== */
+:root {
+  --card-head-bg: #fffaf0;
+  --card-head-fg: #2b2416;
+  --card-resp-bg: #fdf3d6;
+  --card-resp-fg: #4a3a12;
+  --card-borda: #eadfc4;
+  --card-acento: #e3b341;
+}
+.node {
+  border-color: var(--card-borda);
+}
+.node-head {
+  background: var(--card-head-bg);
+  color: var(--card-head-fg);
+  border-left: 4px solid var(--card-acento);
+  border-bottom: 1px solid var(--card-borda);
+}
+.node-title {
+  color: var(--card-head-fg);
+}
+.node-resp {
+  background: var(--card-resp-bg);
+  color: var(--card-resp-fg);
+}
+.node--root {
+  border: 1px solid var(--card-acento);
+}
+.node--root .node-head {
+  background: var(--card-resp-bg);
+  border-left-color: var(--mel-vermelho);
+}
+.node--root .node-title {
+  color: var(--card-head-fg);
+}
+.node--etapa {
+  background: var(--color-surface);
+  border-color: var(--card-borda);
+}
+.node--etapa .num {
+  background: var(--card-resp-bg);
+  color: var(--card-resp-fg);
+  border: 1px solid var(--card-acento);
+}
+.tree ul::before,
+.tree ul > li::before,
+.tree ul > li::after {
+  border-color: var(--card-acento);
+}
+
+/* ===== Cabeçalho: marca + imprimir na 1ª linha, barra de ferramentas na 2ª ===== */
+.app-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 14px var(--space-md);
+  padding: 14px var(--space-lg) 12px;
+}
+.app-header .toolbar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-top: 12px;
+  border-top: 1px solid #2a2a2a;
+}
+.app-header .input-field {
+  flex: 1;
+  max-width: 420px;
+  min-width: 0;
+  background: #1c1c1c;
+  border-color: #3a3a3a;
+  color: #fff;
+}
+.app-header .input-field::placeholder {
+  color: #9a9384;
+}
+.segmented {
+  display: inline-flex;
+  margin-left: auto;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  background: #1c1c1c;
+  border: 1px solid #3a3a3a;
+}
+.seg-btn {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: #e9e2cf;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-hover), color var(--transition-hover);
+}
+.seg-btn:hover {
+  background: #2c2c2c;
+}
+.seg-btn[aria-pressed="true"] {
+  background: var(--mel-amarelo);
+  color: var(--mel-preto);
+}
+@media (max-width: 560px) {
+  .app-header .toolbar {
+    flex-wrap: wrap;
+  }
+  .app-header .input-field {
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .segmented {
+    margin-left: 0;
+  }
+}
+
+/* ===== Fluxo: Gerência no topo, setores em sequência da esquerda p/ direita, etapas abaixo ===== */
+.tree[data-layout="fluxo"] > li {
+  flex-direction: column;
+  align-items: center;
+}
+.tree[data-layout="fluxo"] > li > ul {
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 24px 0 0;
+}
+.tree[data-layout="fluxo"] > li > ul::before {
+  left: 50%;
+  top: 0;
+  width: 0;
+  height: 24px;
+  border-top: 0;
+  border-left: 2px solid var(--card-acento);
+}
+.tree[data-layout="fluxo"] > li > ul > li {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 24px 16px 0;
+}
+.tree[data-layout="fluxo"] > li > ul > li::before {
+  left: 50%;
+  top: 0;
+  width: 0;
+  height: 24px;
+  border-top: 0;
+  border-left: 2px solid var(--card-acento);
+}
+.tree[data-layout="fluxo"] > li > ul > li::after {
+  top: 0;
+  bottom: auto;
+  left: 0;
+  right: 0;
+  border-left: 0;
+  border-top: 2px solid var(--card-acento);
+}
+.tree[data-layout="fluxo"] > li > ul > li:first-child::after {
+  top: 0;
+  left: 50%;
+}
+.tree[data-layout="fluxo"] > li > ul > li:last-child::after {
+  bottom: auto;
+  right: 50%;
+}
+.tree[data-layout="fluxo"] > li > ul > li .node {
+  width: 210px;
+}
+.seta {
+  display: none;
+  position: absolute;
+  left: -9px;
+  top: 40px;
+  color: var(--mel-vermelho);
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* etapas: lista vertical sob cada setor */
+.tree:is([data-layout="fluxo"],[data-layout="linha"]) ul ul {
+  flex-direction: column;
+  margin: 10px 0 0 14px;
+  padding: 0 0 0 12px;
+  border-left: 2px dashed var(--card-borda);
+}
+.tree:is([data-layout="fluxo"],[data-layout="linha"]) ul ul::before,
+.tree:is([data-layout="fluxo"],[data-layout="linha"]) ul ul > li::before,
+.tree:is([data-layout="fluxo"],[data-layout="linha"]) ul ul > li::after {
+  display: none;
+}
+.tree:is([data-layout="fluxo"],[data-layout="linha"]) ul ul > li {
+  padding: 3px 0;
+}
+.tree:is([data-layout="fluxo"],[data-layout="linha"]) ul ul > li .node--etapa {
+  width: 184px;
+}
+.tree[data-layout="fluxo"] > li > ul > li { padding-left: 12px; padding-right: 12px; }
+.tree[data-layout="fluxo"] > li > ul > li .node { width: 192px; }
+.tree:is([data-layout="fluxo"],[data-layout="linha"]) ul ul > li .node--etapa { width: 166px; }
+.seta { left: -7px; }
+
+/* ===== Proporção: organograma centralizado e cards de setor com a mesma altura ===== */
+.print-area { margin: 0 auto; }
+.legend { justify-content: center; }
+.tree[data-layout="fluxo"] > li > ul > li > .node { display: flex; flex-direction: column; }
+.tree[data-layout="fluxo"] > li > ul > li > .node .node-head { min-height: 60px; }
+.tree[data-layout="fluxo"] > li > ul > li > .node .node-resp { min-height: 72px; }
+.tree[data-layout="fluxo"] > li > ul > li > .node .node-desc { min-height: 62px; }
+.tree:is([data-layout="fluxo"],[data-layout="linha"]) ul ul > li .node--etapa { min-height: 48px; display: flex; align-items: center; }
+
+/* ===== Cabeçalho e legenda nos tons creme dos cards (sai o preto) ===== */
+.app-header {
+  background: var(--card-head-bg);
+  color: var(--card-head-fg);
+  border-bottom: 3px solid var(--card-acento);
+  box-shadow: 0 1px 6px rgba(74, 58, 18, 0.08);
+}
+.app-title { color: var(--card-head-fg); }
+.app-title span { color: #a8740a; }
+.app-header .app-subtitle { color: var(--color-muted); }
+.app-header .toolbar { border-top-color: var(--card-borda); }
+.app-header .input-field {
+  background: #fff;
+  border-color: var(--card-borda);
+  color: var(--card-head-fg);
+}
+.app-header .input-field::placeholder { color: #9a8a66; }
+.segmented { background: var(--card-resp-bg); border-color: var(--card-borda); }
+.seg-btn { color: var(--card-resp-fg); }
+.seg-btn:hover { background: #f8e7b4; }
+.seg-btn[aria-pressed="true"] { background: var(--card-acento); color: #2b2416; }
+.app-header .button-primary { background: var(--card-acento); color: #2b2416; }
+.app-logo-img { border-color: var(--card-acento); }
+.legend {
+  background: var(--card-resp-bg);
+  color: var(--card-resp-fg);
+  border: 1px solid var(--card-borda);
+}
+.legend strong { color: var(--card-head-fg); }
+.chip { background: #fff; color: var(--card-resp-fg); border: 1px solid var(--card-acento); }
+
+/* Cabeçalho na mesma cor da faixa "Responsável" dos cards */
+.app-header { background: var(--card-resp-bg); }
+.app-header .input-field { background: #fffaf0; }
+.segmented { background: #fffaf0; }
+
+/* Sem filete lateral nos cards */
+.node-head,
+.node--root .node-head { border-left: 0; }
+
+/* ===================== MODELOS DE LAYOUT ===================== */
+.tree:is([data-layout="fluxo"],[data-layout="linha"]) .seta { display: block; }
+
+/* Modelo "Árvore": base do styles.css (Gerência à esquerda, setores em coluna, etapas à direita) */
+.tree[data-layout="arvore"] ul ul > li .node--etapa { width: 210px; }
+
+/* Modelo "Faixas": cada setor é uma linha; etapas em sequência para a direita */
+.tree[data-layout="faixas"] ul ul {
+  flex-direction: row;
+  align-items: center;
+  padding-left: 10px;
+}
+.tree[data-layout="faixas"] ul ul::before,
+.tree[data-layout="faixas"] ul ul > li::after { display: none; }
+.tree[data-layout="faixas"] ul ul > li {
+  padding: 0;
+  align-items: center;
+}
+.tree[data-layout="faixas"] ul ul > li::before {
+  content: "➜";
+  position: static;
+  width: auto;
+  border: 0;
+  margin: 0 6px;
+  color: var(--mel-vermelho);
+}
+.tree[data-layout="faixas"] ul ul > li .node--etapa {
+  width: 150px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+}
+.tree[data-layout="faixas"] > li > ul > li { padding-top: 8px; padding-bottom: 8px; }
+
+/* Modelo "Linha": Gerência e setores numa única linha, etapas abaixo */
+.tree[data-layout="linha"] > li { align-items: flex-start; }
+.tree[data-layout="linha"] > li > ul {
+  flex-direction: row;
+  align-items: flex-start;
+  padding-left: 0;
+}
+.tree[data-layout="linha"] > li > ul::before {
+  content: "➜";
+  position: static;
+  width: auto;
+  border: 0;
+  margin: 40px 4px 0 10px;
+  color: var(--mel-vermelho);
+}
+.tree[data-layout="linha"] > li > ul > li {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0 12px;
+}
+.tree[data-layout="linha"] > li > ul > li::before,
+.tree[data-layout="linha"] > li > ul > li::after { display: none; }
+.tree[data-layout="linha"] > li > ul > li > .node { width: 180px; }
+.tree[data-layout="linha"] > li > .node { width: 200px; }
+.tree[data-layout="linha"] ul ul > li .node--etapa { width: 156px; }
+
+/* seletor de modelo */
+.modelo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--card-resp-fg);
+  font-weight: 600;
+}
+.modelo select {
+  padding: 7px 10px;
+  border: 1px solid var(--card-borda);
+  border-radius: var(--radius-md);
+  background: #fffaf0;
+  color: var(--card-head-fg);
+  font: inherit;
+}
+
+/* ===== Subcards (etapas) maiores ===== */
+.node--etapa {
+  font-size: 14px;
+  line-height: 1.35;
+  padding: 10px 12px;
+  gap: 8px;
+}
+.node--etapa .num {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+  margin-right: 0;
+}
+.tree:is([data-layout="fluxo"],[data-layout="linha"]) ul ul {
+  margin-left: 6px;
+  padding-left: 8px;
+}
+.tree[data-layout="fluxo"] ul ul > li .node--etapa { width: 192px; min-height: 58px; }
+.tree[data-layout="linha"] ul ul > li .node--etapa { width: 180px; min-height: 58px; }
+.tree[data-layout="faixas"] ul ul > li .node--etapa { width: 200px; min-height: 64px; }
+.tree[data-layout="arvore"] ul ul > li .node--etapa { width: 250px; }
+
+/* ===================== MODO EDIÇÃO ===================== */
+.acoes-topo { display: flex; gap: 8px; align-items: center; }
+.btn-editar { border: 1px solid var(--card-borda) !important; background: #fffaf0; }
+.btn-editar[aria-pressed="true"] { background: var(--mel-vermelho); color: #fff; border-color: var(--mel-vermelho) !important; }
+.barra-edicao {
+  grid-column: 1 / -1;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 10px 12px; border-radius: var(--radius-md);
+  background: #fffaf0; border: 1px dashed var(--mel-vermelho);
+  color: var(--card-head-fg);
+}
+.barra-edicao[hidden] { display: none; }
+.barra-edicao .dica { color: var(--color-muted); font-size: 12px; margin-right: auto; }
+.barra-edicao .seg-btn { border: 1px solid var(--card-borda); background: var(--card-resp-bg); }
+.barra-edicao .seg-btn.perigo { color: var(--mel-vermelho); }
+.barra-edicao .arquivo { display: inline-flex; align-items: center; }
+.barra-edicao .aviso { flex-basis: 100%; font-weight: 600; color: var(--mel-vermelho); min-height: 0; }
+.barra-edicao .aviso:empty { display: none; }
+
+body.editando [contenteditable="true"] {
+  outline: 1px dashed rgba(138, 31, 34, 0.35);
+  outline-offset: 2px;
+  border-radius: 3px;
+  cursor: text;
+  min-width: 1em;
+}
+body.editando [contenteditable="true"]:focus { outline: 2px solid var(--mel-vermelho); background: #fff; }
+[contenteditable="true"]:empty::before { content: attr(data-placeholder); color: #b3a68a; }
+.node-head .node-toggle { background: transparent; border: 0; color: inherit; cursor: pointer; padding: 2px 4px; }
+.node-head { cursor: pointer; }
+.node--etapa { position: relative; }
+.etapa-txt { flex: 1; }
+
+.edit-bar { display: flex; gap: 4px; padding: 6px 10px; border-top: 1px dashed var(--card-borda); background: #fffaf0; flex-wrap: wrap; }
+.edit-bar--etapa { position: absolute; top: -10px; right: -6px; padding: 0; border: 0; background: none; opacity: 0; transition: opacity .15s; }
+.node--etapa:hover .edit-bar--etapa, .node--etapa:focus-within .edit-bar--etapa { opacity: 1; }
+.mini {
+  font: inherit; font-size: 11px; font-weight: 600; line-height: 1;
+  padding: 5px 7px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--card-borda); background: #fff; color: var(--card-resp-fg);
+}
+.mini:hover { background: var(--card-resp-bg); }
+.mini.perigo { color: var(--mel-vermelho); }
+.mini.grande { font-size: 13px; padding: 12px 16px; border: 2px dashed var(--card-acento); background: #fffaf0; }
+.tree li.add-setor::before, .tree li.add-setor::after { display: none !important; }
+.tree li.add-setor { align-self: flex-start; padding-top: 24px; }
+
+/* ligações extras */
+.print-area { position: relative; }
+svg.ligacoes { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; z-index: 2; }
+svg.ligacoes .lig-linha { fill: none; stroke: #8a1f22; stroke-width: 2; stroke-dasharray: 6 4; }
+svg.ligacoes .lig-hit { fill: none; stroke: transparent; stroke-width: 14; }
+body.editando svg.ligacoes g { pointer-events: stroke; cursor: pointer; }
+body.editando svg.ligacoes g:hover .lig-linha { stroke-width: 3.5; }
+svg.ligacoes .lig-rotulo { font: 600 12px Inter, sans-serif; fill: #8a1f22; text-anchor: middle; paint-order: stroke; stroke: #fffaf0; stroke-width: 4px; }
+#raias:not([hidden]) ~ svg.ligacoes { display: none; }
+body.ligando .tree .node { cursor: crosshair; }
+body.ligando .tree .node:hover { outline: 2px solid var(--mel-vermelho); }
+.tree .node.origem { outline: 3px solid var(--mel-vermelho); }
+
+@media print {
+  .edit-bar, .barra-edicao, .add-setor { display: none !important; }
+  [contenteditable] { outline: none !important; }
+}
+.node-title { flex: 1; min-width: 0; word-break: normal; overflow-wrap: normal; hyphens: manual; }
+.app-header .btn-editar { color: var(--card-head-fg); }
+.app-header .btn-editar:hover { background: var(--card-resp-bg); }
+.app-header .btn-editar[aria-pressed="true"] { color: #fff; background: var(--mel-vermelho); }
+
+/* ===== Tipografia do Instagram @meldosol =====
+   Posts: Poppins (títulos em negrito, textos regulares). Logo: serifa-bloco minúscula ("mel do sol") ≈ Roboto Slab. */
+:root {
+  --font-heading: "Poppins", system-ui, sans-serif;
+  --font-body: "Poppins", system-ui, sans-serif;
+}
+body, .node-desc, .node--etapa, .chip, input, button, select { font-family: var(--font-body); }
+.app-title, .print-title h2 { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 24px; }
+.app-title span, .print-title h2 span { font-weight: 800; }
+.app-header .app-subtitle { font-size: 12.5px; margin-top: 2px; }
+.node-title { font-weight: 700; }
+.node-resp strong { font-weight: 600; }
+.node--etapa { font-size: 13.5px; }
+
+/* ===== Foto do responsável ===== */
+.node-resp { display: flex; align-items: center; gap: 10px; }
+.resp-txt { min-width: 0; }
+.avatar {
+  position: relative; flex: none;
+  width: 44px; height: 44px; border-radius: 50%;
+  overflow: hidden; padding: 0;
+  border: 2px solid var(--card-acento); background: #fffaf0;
+  display: grid; place-items: center;
+}
+.node--root .avatar { width: 52px; height: 52px; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar-ini { font: 700 14px "Poppins", sans-serif; color: var(--card-resp-fg); }
+button.avatar { cursor: pointer; }
+.avatar-cam {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: rgba(43, 36, 22, .55); font-size: 16px;
+  opacity: 0; transition: opacity .15s;
+}
+button.avatar.avatar--vazio .avatar-cam { opacity: .85; background: rgba(253, 243, 214, .6); }
+button.avatar:hover .avatar-cam, button.avatar:focus-visible .avatar-cam { opacity: 1; }

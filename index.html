@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Organograma — Mel do Sol</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/tokens.css?v=18" />
+    <link rel="stylesheet" href="./css/styles.css?v=18" />
+    <link rel="stylesheet" href="./css/brand.css?v=18" />
+    <link rel="stylesheet" href="./css/fluxo-raias.css?v=18" />
+    <link rel="icon" type="image/png" href="./assets/logo-mel-do-sol.png" />
+  </head>
+  <body class="app-canvas">
+    <header class="app-header">
+      <div class="app-brand">
+        <img class="app-logo-img" src="./assets/logo-mel-do-sol.png" alt="Logo Mel do Sol" width="52" height="52" />
+        <div>
+          <h1 class="app-title">Mel do Sol <span>· Entreposto de Mel</span></h1>
+          <p class="app-subtitle">Organograma — setores e responsáveis</p>
+        </div>
+      </div>
+      <div class="acoes-topo">
+        <button type="button" id="editar" class="button-ghost btn-editar" aria-pressed="false">✎ Editar</button>
+        <button type="button" id="imprimir" class="button-primary">Imprimir / PDF</button>
+      </div>
+      <nav class="toolbar" aria-label="Ações do organograma">
+        <label for="busca" class="visually-hidden">Buscar</label>
+        <input id="busca" class="input-field" type="search" placeholder="Buscar setor ou responsável…" autocomplete="off" />
+        <label class="modelo">Modelo
+          <select id="modelo">
+            <option value="fluxo">1 · Fluxo (setores lado a lado)</option>
+            <option value="faixas">2 · Faixas (uma linha por setor)</option>
+            <option value="arvore">3 · Árvore para a direita</option>
+            <option value="linha">4 · Tudo em uma linha</option>
+            <option value="raias">5 · Fluxograma em raias</option>
+          </select>
+        </label>
+        <div class="segmented" role="group" aria-label="Exibição">
+          <button type="button" id="recolher" class="seg-btn">Só setores</button>
+          <button type="button" id="expandir" class="seg-btn">Expandir tudo</button>
+        </div>
+      </nav>
+      <div id="barra-edicao" class="barra-edicao" hidden>
+        <strong>Modo edição</strong>
+        <span class="dica">Clique em qualquer texto para alterar · Enter confirma</span>
+        <button type="button" id="add-setor" class="seg-btn">+ Setor</button>
+        <button type="button" id="ligar" class="seg-btn" aria-pressed="false">↗ Ligar cards (seta)</button>
+        <button type="button" id="exportar" class="seg-btn">Salvar arquivo</button>
+        <label class="seg-btn arquivo">Abrir arquivo<input type="file" id="importar" accept=".json,application/json" hidden /></label>
+        <button type="button" id="restaurar" class="seg-btn perigo">Restaurar original</button>
+        <span id="aviso-edicao" class="aviso" role="status"></span>
+      </div>
+    </header>
+
+    <main class="board">
+      <div id="print-area" class="print-area">
+        <div class="print-title">
+          <div class="print-brand">
+            <img src="./assets/logo-mel-do-sol.png" alt="" />
+            <div>
+              <h2>Organograma <span>Mel do Sol</span></h2>
+              <p>Entreposto de Mel · setores e responsáveis do processo produtivo</p>
+            </div>
+          </div>
+        </div>
+        <ul class="tree" id="tree" data-layout="fluxo"></ul>
+        <div id="raias" hidden></div>
+        <section class="legend" aria-label="Principais controles">
+          <strong>Principais controles</strong>
+          <span class="chip">Boas Práticas de Fabricação (BPF)</span>
+          <span class="chip">Controle de Qualidade</span>
+          <span class="chip">Rastreabilidade por lote</span>
+          <span class="chip">Conformidade com a legislação</span>
+        </section>
+      </div>
+    </main>
+
+    <script src="./js/org-data.js?v=18"></script>
+    <script src="./js/fluxo-raias.js?v=18"></script>
+    <script src="./js/raias-org.js?v=18"></script>
+    <script src="./js/main.js?v=18"></script>
+  </body>
+</html>
