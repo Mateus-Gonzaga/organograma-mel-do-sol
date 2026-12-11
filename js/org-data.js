@@ -12,7 +12,7 @@ window.ORG = {
     { setor: "Produção e Beneficiamento", icone: "⚙️", responsavel: "Operador de Produção",
       descricao: "Processamento do mel, da preparação à filtração.",
       etapas: ["Descristalização (se necessário)", "Homogeneização", "Filtração", "Decantação / retirada de impurezas", "Disponibilizar mel para análise e envase"] },
-    { setor: "Envase e Embalagem", icone: "🫙", responsavel: "Envasador",
+    { setor: "Envase e Embalagem", icone: "🍯", responsavel: "Envasador",
       descricao: "Envase, fechamento, rotulagem e embalagem.",
       etapas: ["Preparar a linha de envase", "Envasar o mel", "Tampar e vedar", "Conferir peso e vedação", "Rotular e identificar o lote", "Acondicionar em caixas"] },
     { setor: "Controle de Qualidade", icone: "🧪", responsavel: "Analista de Qualidade",

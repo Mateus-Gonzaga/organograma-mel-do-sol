@@ -397,7 +397,7 @@ function renderFxBPMNSVG(cfg) {
   laneRows.forEach(row => {
     const meta = laneTheme[row.lane] || FXH_TONE_META.blue;
     const shortLbl = laneLabelMap[row.lane] || row.lane;
-    svg += `<button type="button" class="fxh-lane-pill" data-lane-filter="${_fxhXmlEsc(row.lane)}" data-tone="${meta.tone}" title="Filtrar e rastrear interações de ${_fxhXmlEsc(shortLbl)}"><span class="fxh-lane-pill-dot" style="background:${meta.accent}"></span>${_fxhXmlEsc(shortLbl)} <span class="fxh-lane-pill-cnt">${row.steps.length}</span></button>`;
+    svg += `<button type="button" class="fxh-lane-pill" data-lane-filter="${_fxhXmlEsc(row.lane)}" data-tone="${meta.tone}" title="Filtrar e rastrear interações de ${_fxhXmlEsc(shortLbl)}"><span class="fxh-lane-pill-dot" style="background:${meta.accent}"></span>${_fxhXmlEsc(String(shortLbl).split(' — ')[0])} <span class="fxh-lane-pill-cnt">${row.steps.length}</span></button>`;
   });
   if (decisionStepCount > 0) {
     svg += `<button type="button" class="fxh-dec-filter" data-dec-filter="1" title="Destacar pontos de decisão e ramificações"><span class="fxh-dec-filter-dot"></span>Decisões (${decisionStepCount})</button>`;

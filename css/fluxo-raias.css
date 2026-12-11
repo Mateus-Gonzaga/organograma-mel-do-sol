@@ -600,6 +600,19 @@ body.dark .fxh-svg-bullet-dot[data-tone="slate"]{ fill: #94a3b8 !important; }
   .board{ container-type: normal; }
   .fxh-canvas-bar, .fxh-inspector{ position: static; max-width: none; }
 }
+/* Disposição: filtros à esquerda (quebram linha), controles fixos no canto direito */
+.fxh-canvas-bar{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 14px;
+}
+.fxh-intel-filters{ padding-top: 2px; }
+.fxh-right-controls{ display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 1100px){
+  .fxh-canvas-bar{ grid-template-columns: 1fr; row-gap: 8px; }
+  .fxh-right-controls{ justify-content: flex-start; }
+}
 /* Celular: filtros numa linha só, rolando com o dedo */
 @media (max-width: 700px){
   .fxh-canvas-bar{ padding: 8px; gap: 8px; }
